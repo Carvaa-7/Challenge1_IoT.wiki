@@ -1,0 +1,136 @@
+# HydroSentry
+### Sistema IoT para monitoreo y alerta temprana de riesgo hídrico
+
+**Challenge #1 — Internet de las Cosas**  
+Facultad de Ingeniería — Universidad de La Sabana  
+2026-2
+
+---
+
+## Equipo
+
+| Integrante | Rol |
+|---|---|
+| David Carvajal | Documentación y parte de implementación física |
+| Sofy Prada | Parte de documentación y parte de implementación física |
+| Juan Camilo Estevez | Implementación física |
+
+---
+
+## Resumen
+
+HydroSentry es un prototipo IoT de bajo costo diseñado para
+monitorear variables asociadas a la disponibilidad y riesgo
+hídrico en puntos de almacenamiento de agua.
+
+El sistema utiliza un ESP32 como unidad de procesamiento y
+combina variables hidráulicas y ambientales para estimar un
+nivel de riesgo hídrico y generar alertas locales.
+
+La solución integra sensores, procesamiento de datos,
+visualización en tiempo real, alarmas y un actuador hidráulico,
+permitiendo pasar de la medición a la toma de decisiones
+automática.
+
+---
+
+##  Objetivo
+
+Desarrollar un sistema IoT capaz de monitorear las condiciones
+de disponibilidad de agua y detectar tempranamente situaciones
+de riesgo hídrico mediante la integración de múltiples
+variables ambientales.
+
+---
+
+## Problema
+
+La disponibilidad de agua puede verse afectada por factores
+como la disminución del nivel almacenado y condiciones
+ambientales que favorecen una mayor evaporación.
+
+El reto plantea la necesidad de integrar variables hidráulicas
+y meteorológicas para detectar condiciones de riesgo de manera
+oportuna.
+
+---
+
+##  Solución propuesta
+
+HydroSentry integra:
+
+- 💧 Nivel del agua
+- ⚖️ Peso del tanque
+- 🌡️ Temperatura
+- 💦 Humedad relativa
+- ☀️ Radiación solar estimada
+- 🌬️ Presión atmosférica
+
+Estas variables son procesadas por el ESP32 mediante una lógica
+de fusión para determinar un nivel de riesgo.
+
+El resultado se comunica localmente mediante:
+
+- LCD
+- LEDs indicadores
+- Buzzer
+- Control de bomba mediante relé
+
+---
+
+##  Tecnologías
+
+- ESP32
+- HC-SR04
+- HX711 + celda de carga
+- DHT22
+- LDR
+- BMP180
+- LCD
+- LEDs
+- Buzzer
+- Relé
+- Bomba de agua
+- Wokwi
+
+---
+
+##  Estados del sistema
+
+| Indicador | Estado |
+|---|---|
+| 🟢 Verde | Normal |
+| 🟡 Amarillo | Preventivo |
+| 🟠 Naranja | Alto |
+| 🔴 Rojo | Crítico |
+
+Cuando el sistema alcanza una condición de alerta alta o crítica,
+el LCD cambia automáticamente a la pantalla de riesgo y se
+activa la alarma sonora.
+
+---
+
+##  Validación
+
+La solución fue desarrollada y validada inicialmente mediante
+simulación, verificando el comportamiento de sensores,
+procesamiento, visualización, alarmas y actuación de la bomba.
+
+Posteriormente se implementará y validará el prototipo físico.
+
+---
+
+##  Documentación
+
+- [Contexto y problema]
+- [Requisitos y restricciones]
+- [Solución propuesta]
+- [Arquitectura]
+- [Diseño de hardware]
+- [Diseño de software]
+- [Implementación]
+- [Pruebas y validación]
+- [Resultados]
+- [Conclusiones]
+- [Referencias]
+- [Anexos]
