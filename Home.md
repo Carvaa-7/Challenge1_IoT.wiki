@@ -48,7 +48,7 @@ Además, Se controla de manera remota la activación o detención de la circulac
 
 ##  Objetivo
 
-Desarrollar un sistema IoT capaz de monitorear las condiciones
+Desarrollar un sistema IoT capaz de monitorear desde un tablero web embebido y desde un LCD, las condiciones
 de disponibilidad de agua y detectar tempranamente situaciones
 de riesgo hídrico mediante la integración de múltiples
 variables ambientales.
