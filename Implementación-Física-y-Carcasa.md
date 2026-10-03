@@ -36,5 +36,5 @@ La carcasa se diseñó en **SolidWorks** (modelado por un colaborador externo de
 
 | | | |
 |---|---|---|
-| <img width="280" src="https://github.com/user-attachments/assets/2d836e17-1d32-4a20-9dda-ebe9bb78cd35" alt="Vista lateral del prototipo"> | <img width="280" src="https://github.com/user-attachments/assets/9721bebe-9a05-414d-b825-99cebdbc6d9c" alt="Vista general del montaje"> | <img width="280" src="https://github.com/user-attachments/assets/eaf79d41-2dff-48a0-bf7e-a89588c093b4" alt="Panel frontal con LCD y LEDs"> |
-| *Vista lateral de la carcasa impresa en 3D, junto al soporte del sensor HC-SR04 y el recipiente de agua.* | *Vista general del montaje completo del prototipo.* | *Panel frontal mostrando la pantalla LCD, el semáforo de LEDs y el botón.* |
+| <img width="280" src="https://github.com/user-attachments/assets/2d836e17-1d32-4a20-9dda-ebe9bb78cd35" alt="Vista frontal del prototipo"> | <img width="280" src="https://github.com/user-attachments/assets/9721bebe-9a05-414d-b825-99cebdbc6d9c" alt="Vista lateral derecha"> | <img width="280" src="https://github.com/user-attachments/assets/eaf79d41-2dff-48a0-bf7e-a89588c093b4" alt="Vista posterior del prototipo"> |
+| *Vista frontal de la carcasa, mostrando la pantalla LCD, el semáforo de LEDs y el botón.* | *Vista lateral derecha del prototipo, junto al soporte del sensor HC-SR04 y el recipiente de agua.* | *Vista posterior de la carcasa, con el cableado y el medidor de consumo USB conectado para pruebas.* |
