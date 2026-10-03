@@ -26,7 +26,7 @@ En todos los casos, el equipo proporcionó los datos reales (mediciones, errores
 | Firmware | Generación y edición iterativa del firmware completo (sensores, fusión, evapotranspiración, servidor web, alarma), siguiendo especificaciones y correcciones dadas por el equipo en cada iteración |
 | Metodología de calibración | Diseño de los sketches de calibración (regresión lineal para la celda de carga, protocolo de medición para el HC-SR04) |
 | Análisis de datos de calibración | Interpretación de los resultados de calibración (identificación de la torsión mecánica como causa del error alto en el primer intento) |
-| Documentación | Redacción y reestructuración de esta Wiki, guion del video de demostración |
+| Documentación | Ayuda en reestructuración de esta Wiki, organización del video de demostración |
 
 ## Cómo se validó la veracidad de las respuestas
 
