@@ -55,6 +55,11 @@ variables ambientales.
 
 ---
 
+
+## Motivación
+
+Tominé, Cundinamarca, presenta variabilidad climática (temporadas secas marcadas, alta radiación solar en ciertas épocas) que puede acelerar la pérdida de agua por evaporación en tanques de almacenamiento comunitarios o agrícolas sin que esto sea evidente a simple vista. HydroSentry busca anticipar ese riesgo combinando la medición directa (nivel, peso) con un modelo predictivo del estrés evaporativo, en vez de solo alertar cuando el nivel ya es crítico.
+
 ## Problema
 
 La disponibilidad de agua puede verse afectada por factores
