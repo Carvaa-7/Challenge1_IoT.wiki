@@ -33,16 +33,3 @@ La carcasa se diseñó en **SolidWorks** (modelado por un colaborador externo de
 - Pendiente/a mejorar como trabajo futuro: fijación permanente de conectores (actualmente en protoboard/perfboard) mediante PCB dedicado, y escalamiento del modelo a un sitio real como el embalse de Tominé — ver [[Conclusiones, Retos y Trabajo Futuro]].
 
 ## Fotos y evidencia
-
-<img src="URL_DE_TU_FOTO_1" width="500" alt="Carcasa del prototipo HydroSentry ensamblada">
-<img width="4160" height="3120" alt="Foto 3" src="https://github.com/user-attachments/assets/f00e9107-57dc-45cc-8181-1982d88dacba" />
-
-*Vista general de la carcasa impresa en 3D con el prototipo ensamblado.*
-
-<img src="URL_DE_TU_FOTO_2" width="500" alt="Montaje de la celda de carga y el tanque">
-
-*Montaje del sistema tanque/celda de carga, mostrando la plataforma móvil y la holgura de montaje.*
-
-<img src="<img width="4160" height="3120" alt="Foto 3" src="https://github.com/user-attachments/assets/f00e9107-57dc-45cc-8181-1982d88dacba" />" width="500" alt="Cableado interno organizado por zonas">
-
-*Cableado interno organizado por zona física del ESP32 (sensores a la izquierda, LEDs/LCD a la derecha).*
