@@ -33,5 +33,8 @@ La carcasa se diseñó en **SolidWorks** (modelado por un colaborador externo de
 - Pendiente/a mejorar como trabajo futuro: fijación permanente de conectores (actualmente en protoboard/perfboard) mediante PCB dedicado, y escalamiento del modelo a un sitio real como el embalse de Tominé — ver [[Conclusiones, Retos y Trabajo Futuro]].
 
 ## Fotos y evidencia
+<img width="4160" height="3120" alt="WhatsApp Image 2026-10-02 at 11 42 27 PM" src="https://github.com/user-attachments/assets/f6b326f7-5e7d-43e9-bb88-db18131f738b" />
 
-_(Insertar aquí fotos del ensamblaje: carcasa impresa, vista de cada zona, montaje del tanque/celda, vista general del prototipo terminado)_
+<img width="4160" height="3120" alt="WhatsApp Image 2026-10-02 at 11 42 28 PM" src="https://github.com/user-attachments/assets/8a20fb5a-f595-42f7-a7f6-d565a2ba1eba" />
+
+<img width="4160" height="3120" alt="Foto 3" src="https://github.com/user-attachments/assets/f083c22b-d48e-4523-8e99-12537100ccc9" />
