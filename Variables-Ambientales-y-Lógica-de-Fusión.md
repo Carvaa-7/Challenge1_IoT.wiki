@@ -4,7 +4,7 @@
 
 | Variable | Sensor | Rol en el sistema |
 |---|---|---|
-| Nivel de agua (cm, %) | HC-SR04 | Variable principal de riesgo — la más confiable en este montaje |
+| Nivel de agua (cm, %) | HC-SR04 | Variable principal de riesgo la más confiable en este montaje |
 | Peso del tanque (g) | HX711 + celda de carga | Variable redundante de riesgo, contrasta contra el nivel |
 | Temperatura (°C) | BME280 | Entrada del Índice de Estrés Evaporativo (IEE) y de Hargreaves-Samani |
 | Humedad relativa (%) | BME280 | Entrada del IEE |
