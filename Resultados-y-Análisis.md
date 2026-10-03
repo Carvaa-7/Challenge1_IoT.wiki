@@ -17,4 +17,7 @@
 
 ## Evidencia gráfica
 
-_(Insertar aquí capturas de pantalla del tablero web en cada estado de riesgo, del Monitor Serial durante las pruebas de escalamiento climático y de discrepancia de sensores, y fotos del prototipo ensamblado.)_
+| | |
+|---|---|
+| <img width="450" src="https://github.com/user-attachments/assets/44e013f3-1809-474c-bff4-b2282763a502" alt="Monitor Serial en estado crítico"> | <img width="450" src="https://github.com/user-attachments/assets/5b403d55-b448-42fe-9102-efb26d9a4b91" alt="Tablero web en estado normal"> |
+| *Monitor Serial mostrando el sistema en estado CRÍTICO (nivel 13.7%, riesgo 93.1%), con lectura de todas las variables y estado de los 4 sensores.* | *Tablero web mostrando el sistema en estado NORMAL (nivel 100%, riesgo 6.7%), confirmando que la lógica de fusión refleja correctamente el estado en ambos medios de visualización.* |
