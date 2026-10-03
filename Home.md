@@ -60,94 +60,14 @@ variables ambientales.
 
 Tominé, Cundinamarca, presenta variabilidad climática (temporadas secas marcadas, alta radiación solar en ciertas épocas) que puede acelerar la pérdida de agua por evaporación en tanques de almacenamiento comunitarios o agrícolas sin que esto sea evidente a simple vista. HydroSentry busca anticipar ese riesgo combinando la medición directa (nivel, peso) con un modelo predictivo del estrés evaporativo, en vez de solo alertar cuando el nivel ya es crítico.
 
-## Problema
+## Navegación rápida
 
-La disponibilidad de agua puede verse afectada por factores
-como la disminución del nivel almacenado y condiciones
-ambientales que favorecen una mayor evaporación.
-
-El reto plantea la necesidad de integrar variables hidráulicas
-y meteorológicas para detectar condiciones de riesgo de manera
-oportuna.
-
----
-
-##  Solución propuesta
-
-HydroSentry integra:
-
-- 💧 Nivel del agua
-- ⚖️ Peso del tanque
-- 🌡️ Temperatura
-- 💦 Humedad relativa
-- ☀️ Radiación solar estimada
-- 🌬️ Presión atmosférica
-
-Estas variables son procesadas por el ESP32 mediante una lógica
-de fusión para determinar un nivel de riesgo.
-
-El resultado se comunica localmente mediante:
-
-- LCD
-- LEDs indicadores
-- Buzzer
-- Control de bomba mediante relé
-
----
-
-##  Tecnologías
-
-- ESP32
-- HC-SR04
-- HX711 + celda de carga
-- DHT22
-- LDR
-- BMP180
-- LCD
-- LEDs
-- Buzzer
-- Relé
-- Bomba de agua
-- Wokwi
-
----
-
-##  Estados del sistema
-
-| Indicador | Estado |
-|---|---|
-| 🟢 Verde | Normal |
-| 🟡 Amarillo | Preventivo |
-| 🟠 Naranja | Alto |
-| 🔴 Rojo | Crítico |
-
-Cuando el sistema alcanza una condición de alerta alta o crítica,
-el LCD cambia automáticamente a la pantalla de riesgo y se
-activa la alarma sonora.
-
----
-
-##  Validación
-
-La solución fue desarrollada y validada inicialmente mediante
-simulación, verificando el comportamiento de sensores,
-procesamiento, visualización, alarmas y actuación de la bomba.
-
-Posteriormente se implementará y validará el prototipo físico.
-
----
-
-##  Documentación
-
-- [Contexto y problema]
-- [Requisitos y restricciones]
-- [Solución propuesta]
-- [Arquitectura]
-- [Diseño de hardware]
-- [Diseño de software]
-- [Implementación]
-- [Pruebas y validación]
-- [Resultados]
-- [Conclusiones]
-- [Referencias]
-- [Anexos]
+- ¿Por qué este problema y este sitio? → [[Contexto y Problema]]
+- ¿Qué exige el reto y qué restricciones tuvimos? → [[Requisitos y Restricciones]]
+- ¿Cómo está diseñado el sistema? → [[Arquitectura de la Solución]] · [[Diseño de Hardware]] · [[Diagramas UML]]
+- ¿Cómo se calcula el riesgo? → [[Variables Ambientales y Lógica de Fusión]]
+- ¿Cómo se visualiza y controla remotamente? → [[Servidor Web Embebido]]
+- ¿Cómo se validó? → [[Banco de Pruebas]] · [[Autoevaluación del Protocolo]]
+- ¿Qué se corrigió del Challenge #1? → [[Mejoras respecto al Challenge 1]]
+- Resultados, conclusiones y referencias → [[Resultados y Análisis]] · [[Conclusiones, Retos y Trabajo Futuro]] · [[Referencias]]
+- Código fuente y material adicional → [[Anexos]]
