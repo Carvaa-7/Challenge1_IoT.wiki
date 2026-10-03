@@ -11,7 +11,7 @@
 | Presión atmosférica (hPa) | BME280 | Informativa / contexto ambiental |
 | Luz / radiación (lx) | BH1750 | Entrada del IEE (proxy de radiación solar) |
 
-Cabe aclarar que el BME280 y el BH1750 miden **condiciones del ambiente que rodea el tanque**, no del agua en sí — alimentan el modelo de estrés evaporativo, no una medición directa del volumen.
+Cabe aclarar que el BME280 y el BH1750 miden **condiciones del ambiente que rodea el tanque**, no del agua en sí.  Alimentan el modelo de estrés evaporativo, no una medición directa del volumen.
 
 ## Lógica de fusión (riesgo base)
 
