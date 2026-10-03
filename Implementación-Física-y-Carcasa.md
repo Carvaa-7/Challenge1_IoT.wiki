@@ -35,6 +35,7 @@ La carcasa se diseñó en **SolidWorks** (modelado por un colaborador externo de
 ## Fotos y evidencia
 
 <img src="URL_DE_TU_FOTO_1" width="500" alt="Carcasa del prototipo HydroSentry ensamblada">
+<img width="4160" height="3120" alt="Foto 3" src="https://github.com/user-attachments/assets/f00e9107-57dc-45cc-8181-1982d88dacba" />
 
 *Vista general de la carcasa impresa en 3D con el prototipo ensamblado.*
 
@@ -42,6 +43,6 @@ La carcasa se diseñó en **SolidWorks** (modelado por un colaborador externo de
 
 *Montaje del sistema tanque/celda de carga, mostrando la plataforma móvil y la holgura de montaje.*
 
-<img src="URL_DE_TU_FOTO_3" width="500" alt="Cableado interno organizado por zonas">
+<img src="<img width="4160" height="3120" alt="Foto 3" src="https://github.com/user-attachments/assets/f00e9107-57dc-45cc-8181-1982d88dacba" />" width="500" alt="Cableado interno organizado por zonas">
 
 *Cableado interno organizado por zona física del ESP32 (sensores a la izquierda, LEDs/LCD a la derecha).*
