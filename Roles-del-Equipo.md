@@ -6,7 +6,6 @@
 | **David Carvajal Velandia (Carva)** | Firmware | _(Completar: desarrollo e integración del firmware FreeRTOS, módulo de evapotranspiración, calibración de sensores, pruebas de banco, etc.)_ |
 | **Juan Camilo Estévez** | Hardware | Diseño del cableado y distribución de pines, diagnóstico y corrección de fallas de sensores (I2C, HX711), diseño de la carcasa (especificación para modelado 3D), diseño e implementación del circuito hidráulico y del driver de la bomba, ejecución del banco de pruebas de calibración |
 
-> **Nota para el video:** todos los integrantes deben aparecer con cámara encendida y explicar personalmente su contribución específica al proyecto, según lo exige la rúbrica.
 
 ## Distribución del trabajo por fase
 
