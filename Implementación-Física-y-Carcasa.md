@@ -1,4 +1,4 @@
-# Implementación Física y Carcasa
+![alt](url)# Implementación Física y Carcasa
 
 ## Diseño por zonas funcionales
 
@@ -33,3 +33,4 @@ La carcasa se diseñó en **SolidWorks** (modelado por un colaborador externo de
 - Pendiente/a mejorar como trabajo futuro: fijación permanente de conectores (actualmente en protoboard/perfboard) mediante PCB dedicado, y escalamiento del modelo a un sitio real como el embalse de Tominé — ver [[Conclusiones, Retos y Trabajo Futuro]].
 
 ## Fotos y evidencia
+![alt](url)
