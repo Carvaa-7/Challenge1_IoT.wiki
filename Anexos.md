@@ -2,7 +2,7 @@
 
 ## Código fuente
 
-El código fuente completo y documentado se encuentra en el repositorio de GitHub, en la carpeta `/firmware` (o la ruta correspondiente):
+El código fuente completo y documentado se encuentra en el repositorio de GitHub, en la carpeta `/firmware`:
 
 | Archivo | Descripción |
 |---|---|
