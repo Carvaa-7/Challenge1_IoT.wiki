@@ -30,3 +30,24 @@ Este challenge extiende el prototipo del Challenge #1 con:
 - Un modelo predictivo (evapotranspiración) validado por balance de masa contra la medición real.
 - Un banco de pruebas riguroso con calibración documentada, emulación acelerada de condiciones críticas, y pruebas de robustez.
 - Integración física en una carcasa diseñada por zonas funcionales, lista para instalar.
+
+
+---
+
+## Challenge #3: ampliación a un sistema IoT completo
+
+**Problema.** Un tanque o embalse puede bajar de nivel sin que nadie lo note a tiempo. La región de referencia es la Sabana Centro (Cundinamarca) `[CONFIRMAR sitio de referencia: Chía / embalse de Tominé]`. El prototipo es un modelo a escala: un tanque de 14 cm de diámetro con unos 560 mL de capacidad útil.
+
+**Objetivo general.** Un sistema IoT completo, del sensor a la nube, que mida el nivel de agua, avise localmente y a distancia, y permita a las autoridades silenciar la alarma física desde la nube.
+
+**Objetivos específicos del Challenge #3.**
+
+1. Enviar las lecturas del ESP32 por MQTT a una Raspberry Pi 5 que hace de gateway.
+2. Guardar cada lectura en SQLite con su hora.
+3. Aplicar un módulo de inteligencia artificial local (tendencia y detección de anomalías).
+4. Publicar los datos a Ubidots y armar un tablero global con acceso restringido.
+5. Notificar por correo a las "autoridades" cuando el riesgo sea alto o crítico.
+6. Silenciar la alarma física desde el tablero en la nube.
+7. Validar con pruebas reales y medir los tiempos de respuesta.
+
+**Qué venía del Challenge #2.** Sensores, fusión, alarma física (LEDs, LCD, buzzer) y un tablero web dentro del ESP32. En este challenge se agregó la comunicación MQTT, el gateway, la nube y la IA, y el prototipo se validó con agua real.
