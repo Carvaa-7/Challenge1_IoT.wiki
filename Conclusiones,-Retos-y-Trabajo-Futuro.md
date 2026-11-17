@@ -23,6 +23,13 @@
 - Ampliar las pruebas de robustez de WiFi a condiciones reales de campo.
 - Explorar un despliegue piloto a escala real en el **embalse de Tominé** u otro cuerpo de agua similar, adaptando los sensores (nivel y peso) a la geometría de un embalse real.
 
+
+---
+
+## Challenge #3
+
+**Juan Camilo.** La validación con agua real mostró que el sistema clasifica bien el riesgo (165 de 168 lecturas, 98,2 %) y que combinar el ultrasonido con la celda de carga compensa los errores de cada uno. Pero la celda de carga se desvía con la temperatura, así que para una versión de producción hay que compensarla o apoyarse más en el ultrasonido.
+
 ## Referencias
 
 Ver [[Referencias]].
