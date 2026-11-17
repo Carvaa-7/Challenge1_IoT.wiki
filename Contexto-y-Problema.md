@@ -31,9 +31,9 @@ Este challenge extiende el prototipo del Challenge #1 con:
 - Un banco de pruebas riguroso con calibración documentada, emulación acelerada de condiciones críticas, y pruebas de robustez.
 - Integración física en una carcasa diseñada por zonas funcionales, lista para instalar.
 
-
 ---
 
+<!-- JC:contexto:start -->
 ## Challenge #3: ampliación a un sistema IoT completo
 
 **Problema.** Un tanque o embalse puede bajar de nivel sin que nadie lo note a tiempo. La región de referencia es la Sabana Centro (Cundinamarca) `[CONFIRMAR sitio de referencia: Chía / embalse de Tominé]`. El prototipo es un modelo a escala: un tanque de 14 cm de diámetro con unos 560 mL de capacidad útil.
@@ -51,3 +51,4 @@ Este challenge extiende el prototipo del Challenge #1 con:
 7. Validar con pruebas reales y medir los tiempos de respuesta.
 
 **Qué venía del Challenge #2.** Sensores, fusión, alarma física (LEDs, LCD, buzzer) y un tablero web dentro del ESP32. En este challenge se agregó la comunicación MQTT, el gateway, la nube y la IA, y el prototipo se validó con agua real.
+<!-- JC:contexto:end -->

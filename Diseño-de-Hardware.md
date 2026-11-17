@@ -1,3 +1,5 @@
+# Diseño de Hardware
+
 ## 4.1 Lista de componentes
 
 | Componente | Función | Interfaz |
@@ -34,14 +36,33 @@
 
 ## 4.3 Esquemático
 
-<img width="1768" height="1066" alt="esquema_conexiones" src="https://github.com/user-attachments/assets/af8e0472-6381-4dbe-aa21-e1300cfccfeb" />
+![Diagrama de conexiones](esquema_conexiones.png)
 
-
-Diagrama de conexiones generado a partir de la tabla de pines del firmware. `[COMPLETAR: si el profesor pide un esquemático formal con resistencias y alimentación, redibujarlo en Fritzing o KiCad usando este diagrama como base.]`
+Diagrama de conexiones generado a partir de la tabla de pines del firmware.
 
 ## 4.4 Fotos del prototipo
 
-`[COMPLETAR: arrastrar aquí las fotos del prototipo (frente, lado, conexiones, LCD y LEDs encendidos).]`
+**Vista general.**
+
+![Prototipo, vista lateral](foto1_prototipo_vista_lateral.jpg)
+
+**Vista frontal.** El LCD muestra temperatura, humedad, presión y luz; debajo están los 4 LED de estado.
+
+![Prototipo, vista frontal](foto2_prototipo_frontal.jpg)
+
+**Vista superior.** Tanque con el HC-SR04, la celda de carga debajo y los sensores BME280 y BH1750 sobre la caja.
+
+![Prototipo, vista superior](foto4_prototipo_vista_superior.jpg)
+
+**Cableado interior.** ESP32 sobre protoboard, módulo relé y conexiones de los sensores.
+
+![Cableado interior 1](foto5_cableado_interior_1.jpg)
+
+![Cableado interior 2](foto6_cableado_interior_2.jpg)
+
+**Gateway.** Raspberry Pi 5 que recibe los datos del ESP32 por MQTT.
+
+![Raspberry Pi 5](foto3_raspberry_pi5_gateway.jpg)
 
 ## 4.5 Geometría y calibración
 
@@ -52,11 +73,11 @@ Diagrama de conexiones generado a partir de la tabla de pines del firmware. `[CO
 
 ## 4.6 Consumo y autonomía
 
-`[COMPLETAR]` **No se alcanzó a medir el consumo** durante las sesiones de laboratorio. Se reporta como limitación y se da una estimación de diseño con valores de hoja de datos, marcada como estimación:
+**No se alcanzó a medir el consumo** durante las sesiones de laboratorio; se reporta como limitación. Como referencia, los valores típicos de hoja de datos son aproximados:
 
-| Elemento | Corriente típica (hoja de datos) |
+| Elemento | Corriente típica (hoja de datos, aproximada) |
 |---|---|
-| ESP32 con WiFi activo | `[VERIFICAR]` ~80 a 240 mA |
-| Sensores y LCD | `[VERIFICAR]` decenas de mA |
+| ESP32 con WiFi activo | ~80 a 240 mA |
+| Sensores y LCD | decenas de mA |
 
 Si se alimenta por red eléctrica o USB, la autonomía no es una restricción del prototipo. Para una versión con batería, medir el consumo real con un medidor USB es trabajo pendiente.

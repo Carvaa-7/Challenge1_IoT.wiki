@@ -35,9 +35,9 @@
 - Autenticación en el acceso al tablero web.
 - Reconexión automática de WiFi (robustez ante caída de la WLAN).
 
-
 ---
 
+<!-- JC:requisitos:start -->
 ## Requisitos y restricciones del Challenge #3
 
 ### Requisitos funcionales
@@ -67,3 +67,4 @@
 | Pines | GPIO 34 y 35 son solo entrada; GPIO 2, 5, 12 y 15 son pines de arranque (strapping) | ECHO y DOUT en pines de solo entrada; el LCD y el buzzer usan pines de arranque y el equipo arranca bien |
 | Tiempo | Entrega el 16 de noviembre y sustentación el 19 | Se priorizó la cadena completa antes que los extras |
 | Seguridad | Mosquitto sin autenticación en el laboratorio | Solo en red local; ver la página de seguridad |
+<!-- JC:requisitos:end -->

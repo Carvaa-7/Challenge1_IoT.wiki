@@ -1,3 +1,5 @@
+# Modelo de Negocio
+
 ## Propuesta de valor
 
 Monitoreo de nivel de agua de bajo costo, con alerta temprana y control remoto de la alarma, para quienes hoy dependen de una inspección manual.
@@ -22,7 +24,7 @@ Venta directa e instalación local; tablero web en la nube con acceso por usuari
 
 ## Costos del prototipo
 
-`[VERIFICAR: reemplazar los valores estimados por los de las facturas reales del equipo]`
+Los valores son estimados de referencia, no facturas.
 
 | Componente | Costo estimado (COP) |
 |---|---|

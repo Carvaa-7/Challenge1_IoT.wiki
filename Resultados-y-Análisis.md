@@ -1,5 +1,30 @@
 # Resultados y Análisis
 
+<!-- JC:r141:start -->
+Todas las cifras salen de pruebas reales del equipo (11 y 12 de noviembre de 2026) y de los archivos guardados (`final.db`, `matriz_estados_real.csv`, el CSV de la captura de 57 h y los CSV de latencias y de la matriz de confusión).
+
+## 14.1 Sensores (responsable: Juan Camilo)
+
+Prueba con agua real: se sacaron volúmenes conocidos con una jeringa. La verdad de referencia es el volumen real restante.
+
+| Nivel | Volumen real (mL) | % real | Nivel ultrasonido | Peso (balanza) | Error del peso |
+|---|---|---|---|---|---|
+| 1 | 561 | 100,0 % | ≈ 98 % | 560 a 561 g | ≈ 0 g |
+| 2 | 451 | 80,4 % | 80,3 % | 427 a 428 g | −23 g |
+| 3 | 341 | 60,8 % | 62,6 % | 357 → 300 g (aún estabilizando) | −41 g (a 300 g) |
+| 4 | 231 | 41,2 % | 50,6 % | 174 a 175 g | −56 g |
+| 5 | 57 | 10,2 % | 7,4 % | 19 g | −38 g |
+
+Observaciones:
+
+- El ultrasonido fue más exacto que la balanza en casi todos los niveles. El nivel 4 (+9 puntos) es la mayor diferencia y no la explicamos (hipótesis sin verificar: reflexión en la pared o en la superficie).
+- La balanza subestimó el peso y el error creció al sacar agua (parece un error de pendiente de la calibración; no se confirmó). Después de sacar agua tarda en estabilizarse (357 → 300 g en 95 s).
+- Mover el prototipo mientras está encendido subió el peso de 561 a 605 g por torsión de la plataforma o movimiento del agua. Volvió a 556–559 g después de apoyarlo plano.
+- Los volúmenes salen de una jeringa (± unos mL, sobre todo en el nivel 5, donde se sacó más de lo planeado).
+
+**Limitación:** no se hizo la tabla de error del HC-SR04 contra regla (de 8 a 10 distancias).
+<!-- JC:r141:end -->
+
 ## Resultados funcionales
 
 - Los 4 sensores (BME280, BH1750, HC-SR04, HX711) operan simultáneamente sobre una arquitectura multitarea FreeRTOS, sin bloqueo del servidor web.
@@ -22,29 +47,9 @@
 | <img width="450" src="https://github.com/user-attachments/assets/44e013f3-1809-474c-bff4-b2282763a502" alt="Monitor Serial en estado crítico"> | <img width="450" src="https://github.com/user-attachments/assets/5b403d55-b448-42fe-9102-efb26d9a4b91" alt="Tablero web en estado normal"> |
 | *Monitor Serial mostrando el sistema en estado CRÍTICO (nivel 13.7%, riesgo 93.1%), con lectura de todas las variables y estado de los 4 sensores.* | *Tablero web mostrando el sistema en estado NORMAL (nivel 100%, riesgo 6.7%), confirmando que la lógica de fusión refleja correctamente el estado en ambos medios de visualización.* |
 
-Todas las cifras salen de pruebas reales del equipo (11 y 12 de noviembre de 2026) y de los archivos guardados (`final.db`, `matriz_estados_real.csv`, el CSV de la captura de 57 h y los CSV de latencias y de la matriz de confusión).
+---
 
-## 14.1 Sensores (responsable: Juan Camilo)
-
-Prueba con agua real: se sacaron volúmenes conocidos con una jeringa. La verdad de referencia es el volumen real restante.
-
-| Nivel | Volumen real (mL) | % real | Nivel ultrasonido | Peso (balanza) | Error del peso |
-|---|---|---|---|---|---|
-| 1 | 561 | 100,0 % | ≈ 98 % | 560 a 561 g | ≈ 0 g |
-| 2 | 451 | 80,4 % | 80,3 % | 427 a 428 g | −23 g |
-| 3 | 341 | 60,8 % | 62,6 % | 357 → 300 g (aún estabilizando) | −41 g (a 300 g) |
-| 4 | 231 | 41,2 % | 50,6 % | 174 a 175 g | −56 g |
-| 5 | 57 | 10,2 % | 7,4 % | 19 g | −38 g |
-
-Observaciones:
-
-- El ultrasonido fue más exacto que la balanza en casi todos los niveles. El nivel 4 (+9 puntos) es la mayor diferencia y no la explicamos (hipótesis: reflexión en la pared o en la superficie, `[VERIFICAR]`).
-- La balanza subestimó el peso y el error creció al sacar agua (parece un error de pendiente de la calibración; no se confirmó). Después de sacar agua tarda en estabilizarse (357 → 300 g en 95 s).
-- Mover el prototipo mientras está encendido subió el peso de 561 a 605 g por torsión de la plataforma o movimiento del agua. Volvió a 556–559 g después de apoyarlo plano.
-- Los volúmenes salen de una jeringa (± unos mL, sobre todo en el nivel 5, donde se sacó más de lo planeado).
-
-**Pendiente:** `[COMPLETAR: la tabla de error del HC-SR04 contra regla (de 8 a 10 distancias) no se hizo; se reporta como limitación.]`
-
+<!-- JC:r144:start -->
 ## 14.4 Captura de 57 horas (responsable: Juan Camilo)
 
 El ESP32 registró una fila por minuto desde el lunes 9 de noviembre (22:02) hasta el jueves 12 de noviembre (07:42): 57 h 40 min de operación continua. Se guardaron 3 424 de 3 442 filas esperadas (99,5 %), sin reinicios y con 2 huecos mayores a 90 s.
@@ -68,3 +73,4 @@ El ESP32 registró una fila por minuto desde el lunes 9 de noviembre (22:02) has
 ![Calidad de los sensores](4_calidad_sensores.png)
 
 **Conclusión.** La balanza sirve para el nivel y para cambios grandes, pero no para medir evaporación a escala de mililitros: el ruido (±13 a 15 g) es mayor que la evaporación esperada (~15 mL por día) y el peso depende de la temperatura. Por eso la evaporación se reporta con el modelo de Hargreaves-Samani y no con la balanza. Mejora prevista: sombrear la celda y el BME280 y compensar el peso por temperatura.
+<!-- JC:r144:end -->

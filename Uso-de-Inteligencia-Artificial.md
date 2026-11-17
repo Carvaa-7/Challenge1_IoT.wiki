@@ -38,17 +38,18 @@ En todos los casos, el equipo proporcionó los datos reales (mediciones, errores
 
 Aproximadamente **45-50%** del código base del firmware y de la redacción inicial de esta Wiki se generó con asistencia de Claude, a partir de las decisiones técnicas, mediciones y resultados de prueba entregados por el equipo en cada iteración. El **50-55%** restante corresponde a trabajo directo del equipo: todas las mediciones y calibraciones físicas, el montaje y ensamblaje del prototipo, la toma de fotos y video, la verificación en hardware real de cada funcionalidad, y los ajustes finales de redacción y revisión de la wiki.
 
-
 ---
 
 ## Challenge #3
 
-Se usaron asistentes de IA como apoyo para planificar, revisar y documentar el trabajo. Las decisiones de diseño, el montaje, las pruebas con agua real y la validación de los resultados fueron del equipo. Las cifras de este documento salen de mediciones reales y no de lo que dijo la IA.
+<!-- JC:ia:start -->
+### Juan Camilo
 
-| Integrante | Herramienta y para qué se usó | Enlace o transcripción |
+Se usaron asistentes de IA como apoyo para planificar, revisar y documentar el trabajo. Las decisiones de diseño, el montaje, las pruebas con agua real y la validación de los resultados fueron del equipo. Las cifras salen de mediciones reales y no de lo que dijo la IA.
+
+| Herramienta | Para qué se usó | Enlace o transcripción |
 |---|---|---|
-| Juan Camilo | Claude: plan de trabajo, scripts de medición (latencias, matriz de confusión, análisis de la captura), guion del video y borrador de la wiki | `[PEGAR el enlace de esta conversación]` |
-| David | `[COMPLETAR]` | `[COMPLETAR]` |
-| Sofy | `[COMPLETAR]` | `[COMPLETAR]` |
+| Claude | Plan de trabajo, scripts de medición (latencias, matriz de confusión, análisis de la captura), guion del video y borrador de la wiki | `[PEGAR el enlace de la conversación]` |
 
-**Cómo se verificó lo que sugirió la IA (Juan Camilo):** los scripts se corrieron en la Raspberry Pi y las cifras se calcularon sobre los archivos guardados. El prototipo se probó con agua real y lo que no se pudo confirmar se dejó marcado como limitación.
+**Cómo se verificó lo que sugirió la IA:** los scripts se corrieron en la Raspberry Pi y las cifras se calcularon sobre los archivos guardados. El prototipo se probó con agua real y lo que no se pudo confirmar se dejó marcado como limitación.
+<!-- JC:ia:end -->
