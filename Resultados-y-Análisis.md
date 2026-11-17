@@ -24,7 +24,48 @@ Observaciones:
 
 **Limitación:** no se hizo la tabla de error del HC-SR04 contra regla (de 8 a 10 distancias).
 <!-- JC:r141:end -->
+## 14.2 Estados, fusión e IA (responsable: David)
 
+### Matriz de confusión de estados (agua real)
+
+165 de 168 lecturas correctas: **exactitud 98,2 %**. Las ventanas son de unos 30 a 48 lecturas por nivel.
+
+| Nivel | Volumen (mL) | Estado esperado | n | Acierto | Distribución |
+|---|---|---|---|---|---|
+| 1 | 561 | NORMAL | 30 | 100 % | 30 NORMAL |
+| 2 | 451 | NORMAL | 30 | 93,3 % | 28 NORMAL, 1 ALTO, 1 CRÍTICO |
+| 3 | 341 | PREVENTIVO | 48 | 100 % | 48 PREVENTIVO |
+| 4 | 231 | ALTO | 30 | 96,7 % | 29 ALTO, 1 CRÍTICO |
+| 5 | 57 | CRÍTICO | 30 | 100 % | 30 CRÍTICO |
+
+| Real \ Sistema | NORMAL | PREVENTIVO | ALTO | CRÍTICO |
+|---|---|---|---|---|
+| NORMAL | 58 | 0 | 1 | 1 |
+| PREVENTIVO | 0 | 48 | 0 | 0 |
+| ALTO | 0 | 0 | 29 | 1 |
+| CRÍTICO | 0 | 0 | 0 | 30 |
+
+| Estado | Sensibilidad (recall) | Precisión |
+|---|---|---|
+| NORMAL | 96,7 % | 100 % |
+| PREVENTIVO | 100 % | 100 % |
+| ALTO | 96,7 % | 96,7 % |
+| CRÍTICO | 100 % | 93,8 % |
+
+Los tres errores son lecturas aisladas. Las ventanas del nivel 2 tienen horas aproximadas (14:11 a 14:12), por lo que parte del error pudo venir del momento en que se sacaba el agua. El estado esperado de cada nivel se asignó por el volumen real; los niveles cercanos a un umbral (25, 50 o 75) son los más sensibles.
+
+### Detección de anomalías de la IA (inyección de saltos de tamaño conocido)
+
+3 corridas de 240 puntos cada una, con deriva lenta y ruido gaussiano; las anomalías inyectadas fueron de 5, 8, 12, 20 y 40 puntos.
+
+| Ruido (σ) | TP | FN | FP | TN | Exactitud | Precisión | Sensibilidad | F1 |
+|---|---|---|---|---|---|---|---|---|
+| 0,3 (sensor limpio) | 31 | 0 | 4 | 655 | 0,994 | 0,886 | 1,000 | 0,939 |
+| 1,0 (sensor ruidoso) | 29 | 2 | 5 | 654 | 0,990 | 0,853 | 0,935 | 0,892 |
+
+- Anomalías de 8 puntos o más: detectadas el 100 %. Anomalías de 5 puntos con sensor ruidoso: 71 %.
+- Limitación: el punto de recuperación (el salto de vuelta tras una anomalía) también se marca como anomalía (21 de 30 y 22 de 30 en las dos corridas).
+- Las anomalías de esta prueba se inyectaron por MQTT (datos simulados) contra el gateway real.
 ## Resultados funcionales
 
 - Los 4 sensores (BME280, BH1750, HC-SR04, HX711) operan simultáneamente sobre una arquitectura multitarea FreeRTOS, sin bloqueo del servidor web.
