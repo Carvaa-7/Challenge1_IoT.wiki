@@ -49,7 +49,7 @@ Se usaron asistentes de IA como apoyo para planificar, revisar y documentar el t
 
 | Herramienta | Para qué se usó | Enlace o transcripción |
 |---|---|---|
-| Claude | Plan de trabajo, scripts de medición (latencias, matriz de confusión, análisis de la captura), guion del video y borrador de la wiki | `[PEGAR el enlace de la conversación]` |
+| Claude | Plan de trabajo, scripts de medición (latencias, matriz de confusión, análisis de la captura), guion del video y borrador de la wiki | (https://claude.ai/share/08f27dfc-3d6d-4db3-a79f-c466cb25f166) |
 
 **Cómo se verificó lo que sugirió la IA:** los scripts se corrieron en la Raspberry Pi y las cifras se calcularon sobre los archivos guardados. El prototipo se probó con agua real y lo que no se pudo confirmar se dejó marcado como limitación.
 <!-- JC:ia:end -->
