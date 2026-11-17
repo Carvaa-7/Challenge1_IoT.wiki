@@ -32,6 +32,28 @@
 **Juan Camilo.** La validación con agua real mostró que el sistema clasifica bien el riesgo (165 de 168 lecturas, 98,2 %) y que combinar el ultrasonido con la celda de carga compensa los errores de cada uno. Pero la celda de carga se desvía con la temperatura, así que para una versión de producción hay que compensarla o apoyarse más en el ultrasonido.
 <!-- JC:concl:end -->
 
+
+*David.* El firmware por tareas y el protocolo MQTT con keepalive y Last Will resultaron confiables: el gateway detecta la caída del dispositivo en 23 s y este se reconecta solo en unos 17 s, como se midió en la prueba de fallo. La IA local detectó todos los cambios bruscos de 8 puntos o más (31 verdaderos positivos, 0 falsos negativos, F1 = 0,939).
+
+*Conclusión del equipo.* Se construyó y validó con agua real una cadena IoT completa, del sensor a la nube. El estado reportado coincidió con el esperado en 98,2 % de las lecturas, el dispositivo detecta su caída en 23 s, y la alarma física se puede silenciar desde la nube. Los límites encontrados (deriva de la celda de carga, cuota de la nube y seguridad del broker) definen el trabajo futuro.
+
+### Limitaciones
+
+- La celda de carga se desvía con la temperatura y tiene un error de pendiente que creció al sacar agua.
+- No se midió el consumo ni se hizo la tabla de error del HC-SR04 contra regla.
+- El ESP32 fue simulado en las pruebas de latencia (no incluye el tramo WiFi real).
+- Mosquitto sin autenticación en el laboratorio.
+- Cuota de 4 000 puntos al día de Ubidots STEM, que obliga a publicar cada ~200 s.
+- La IA marca también el punto de recuperación tras una anomalía.
+- El tablero local no muestra el estado real del silencio: el botón solo cambia al pulsarlo en esa página.
+
+### Trabajo futuro
+
+- Compensar el peso por temperatura y sombrear el sensor.
+- Medir el consumo y diseñar la versión con batería o solar.
+- Autenticación y TLS en MQTT; contraseña propia en el tablero local.
+- Mostrar en el tablero local el estado real del silencio (leyendo el valor desde el ESP32).
+- Mejorar la detección de anomalías para ignorar el salto de recuperación.
 ## Referencias
 
 Ver [[Referencias]].
