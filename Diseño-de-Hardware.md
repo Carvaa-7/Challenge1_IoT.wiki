@@ -34,7 +34,8 @@
 
 ## 4.3 Esquemático
 
-![Diagrama de conexiones](esquema_conexiones.png)
+<img width="1768" height="1066" alt="esquema_conexiones" src="https://github.com/user-attachments/assets/af8e0472-6381-4dbe-aa21-e1300cfccfeb" />
+
 
 Diagrama de conexiones generado a partir de la tabla de pines del firmware. `[COMPLETAR: si el profesor pide un esquemático formal con resistencias y alimentación, redibujarlo en Fritzing o KiCad usando este diagrama como base.]`
 
