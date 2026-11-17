@@ -35,6 +35,8 @@
 
 *David.* El firmware por tareas y el protocolo MQTT con keepalive y Last Will resultaron confiables: el gateway detecta la caída del dispositivo en 23 s y este se reconecta solo en unos 17 s, como se midió en la prueba de fallo. La IA local detectó todos los cambios bruscos de 8 puntos o más (31 verdaderos positivos, 0 falsos negativos, F1 = 0,939).
 
+*Sofy.* El gateway permitió que el sistema siga funcionando en local y aun así avise a las autoridades por la nube: los datos se guardan en SQLite en ~21 ms y llegan a Ubidots en ~191 ms, el correo de alerta llegó en menos de 1 minuto, y el interruptor «Silenciar alarma» del tablero detuvo el buzzer a través de Ubidots, el gateway y MQTT.
+
 *Conclusión del equipo.* Se construyó y validó con agua real una cadena IoT completa, del sensor a la nube. El estado reportado coincidió con el esperado en 98,2 % de las lecturas, el dispositivo detecta su caída en 23 s, y la alarma física se puede silenciar desde la nube. Los límites encontrados (deriva de la celda de carga, cuota de la nube y seguridad del broker) definen el trabajo futuro.
 
 ### Limitaciones
