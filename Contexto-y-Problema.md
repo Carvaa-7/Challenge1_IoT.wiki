@@ -36,7 +36,7 @@ Este challenge extiende el prototipo del Challenge #1 con:
 <!-- JC:contexto:start -->
 ## Challenge #3: ampliación a un sistema IoT completo
 
-**Problema.** Un tanque o embalse puede bajar de nivel sin que nadie lo note a tiempo. La región de referencia es la Sabana Centro (Cundinamarca) `[CONFIRMAR sitio de referencia: Chía / embalse de Tominé]`. El prototipo es un modelo a escala: un tanque de 14 cm de diámetro con unos 560 mL de capacidad útil.
+**Problema.** Un tanque o embalse puede bajar de nivel sin que nadie lo note a tiempo. El punto crítico de referencia es el Embalse de Tominé (Guatavita y Sesquilé, Cundinamarca), en la Sabana Centro. El prototipo es un modelo a escala de laboratorio que simula ese embalse: un tanque de 14 cm de diámetro con unos 560 mL de capacidad útil.
 
 **Objetivo general.** Un sistema IoT completo, del sensor a la nube, que mida el nivel de agua, avise localmente y a distancia, y permita a las autoridades silenciar la alarma física desde la nube.
 
