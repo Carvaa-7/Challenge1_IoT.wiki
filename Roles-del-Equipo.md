@@ -1,10 +1,15 @@
-# Roles del Equipo
 
-| Integrante | Rol principal | Actividades y contribuciones |
+---
+
+## Roles y contribuciones: Challenge #3
+
+| Integrante | Rol | Contribuciones |
 |---|---|---|
-| **Sofy Alejandra Prada Murillo** | Infraestructura / Software | Desarrollo del servidor web embebido (modo WiFi Station, autenticación HTTP, endpoints `/api/data`, `/api/historico`, `/api/silenciar`, `/api/bomba`), diseño del tablero de visualización remota, implementación de la reconexión automática de WiFi no bloqueante, y pruebas de robustez de red (pérdida y recuperación de la WLAN) |
-| **David Carvajal Velandia (Carva)** | Firmware | Desarrollo de la arquitectura multitarea con FreeRTOS (tarea de sensores anclada al core 0, protegida por mutex), implementación de la lógica de fusión de sensores y el Índice de Estrés Evaporativo, desarrollo del módulo de evapotranspiración (modelo Hargreaves-Samani) con validación cruzada por balance de masa, y ejecución de las pruebas de escalamiento climático y de discrepancia de sensores |
-| **Juan Camilo Estévez** | Hardware | Diseño del cableado y distribución de pines, diagnóstico y corrección de fallas de sensores (I2C, HX711), diseño de la carcasa (especificación para modelado 3D), diseño e implementación del circuito hidráulico y del driver de la bomba, ejecución del banco de pruebas de calibración |
+| Juan Camilo Estévez Otálora | Hardware y validación | Cableado y montaje, calibración, esquemático, pruebas con agua real, análisis de la captura de 57 h, restricciones de diseño, modelo de negocio, edición del video |
+| David Carvajal Velandia | Firmware, MQTT, fusión e IA | Firmware del ESP32 (tareas, MQTT, última voluntad, mDNS), fusión de sensores, módulo de IA |
+| Sofy Alejandra Prada Murillo | Gateway y nube | Raspberry Pi, Mosquitto, SQLite, gateway en Python, Ubidots (tablero, correo, silenciar), seguridad, estándares |
+
+La wiki es de los tres: cada uno escribió las páginas de lo que construyó y la revisión final se hizo en conjunto.
 
 
 ## Distribución del trabajo por fase
