@@ -60,3 +60,9 @@ Usé Claude (Anthropic) como apoyo para configurar el gateway en la Raspberry Pi
 
 *Cómo se verificó lo que sugirió la IA:* Cada paso se ejecutó en la Raspberry Pi real y se comprobó con los resultados: los datos aparecían en SQLite y en Ubidots, el correo llegó en menos de 1 minuto y el interruptor de silenciar detuvo el buzzer del ESP32. Los límites del plan (4 000 puntos al día y 100 correos al mes) se confirmaron en la documentación de Ubidots y no se tomaron de la respuesta de la IA.
 
+### David
+
+Usé Claude (Anthropic) como apoyo para el firmware del ESP32 (estructura de tareas con FreeRTOS), la configuración de MQTT con keepalive y Last Will, la lógica de fusión de las dos medidas del nivel y el ajuste de la detección de cambios bruscos de la IA local. También lo usé para revisar errores del código y ordenar la documentación. Conversación: [PEGAR enlace]
+
+*Cómo se verificó lo que sugirió la IA:* Todo el código se compiló y se probó en el ESP32 real. Los estados se contrastaron con volúmenes conocidos de agua medidos con una jeringa (165 de 168 correctos), la detección de caída (23 s) y la reconexión (~17 s) se midieron en la prueba de fallo, y los parámetros de la IA local se validaron con datos reales y con casos simulados (31 verdaderos positivos y 0 falsos negativos). Lo que no se pudo comprobar con una medición no se escribió como un hecho.
+
