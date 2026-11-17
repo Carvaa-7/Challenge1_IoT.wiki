@@ -44,3 +44,27 @@ Observaciones:
 - Los volúmenes salen de una jeringa (± unos mL, sobre todo en el nivel 5, donde se sacó más de lo planeado).
 
 **Pendiente:** `[COMPLETAR: la tabla de error del HC-SR04 contra regla (de 8 a 10 distancias) no se hizo; se reporta como limitación.]`
+
+## 14.4 Captura de 57 horas (responsable: Juan Camilo)
+
+El ESP32 registró una fila por minuto desde el lunes 9 de noviembre (22:02) hasta el jueves 12 de noviembre (07:42): 57 h 40 min de operación continua. Se guardaron 3 424 de 3 442 filas esperadas (99,5 %), sin reinicios y con 2 huecos mayores a 90 s.
+
+| Resultado | Valor |
+|---|---|
+| Peso al inicio y al final | 560,9 g y 582,1 g |
+| Escalones de peso | +56,2 g (lunes 22:51) y +32,1 g (martes 21:04) |
+| Evaporación estimada por el peso | 1,82 mm/día |
+| Evaporación por Hargreaves-Samani (modelo) | 1,04 mm/día |
+| Correlación peso vs. temperatura | r = −0,80 (−5,4 g por °C; R² = 0,85 frente a 0,67 solo con el tiempo) |
+| Temperatura máxima del BME280 | 46,9 °C con 54 612 lux (sol directo sobre el sensor) |
+| HC-SR04 | Distribución bimodal (4,2 a 5,5 cm) y 12 lecturas sin eco |
+
+![Peso y escalones](1_peso_y_escalones.png)
+
+![Variables ambientales](2_ambiente.png)
+
+![Evaporación](3_evaporacion.png)
+
+![Calidad de los sensores](4_calidad_sensores.png)
+
+**Conclusión.** La balanza sirve para el nivel y para cambios grandes, pero no para medir evaporación a escala de mililitros: el ruido (±13 a 15 g) es mayor que la evaporación esperada (~15 mL por día) y el peso depende de la temperatura. Por eso la evaporación se reporta con el modelo de Hargreaves-Samani y no con la balanza. Mejora prevista: sombrear la celda y el BME280 y compensar el peso por temperatura.
