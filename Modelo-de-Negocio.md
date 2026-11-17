@@ -35,7 +35,7 @@ Los valores son estimados de referencia, no facturas.
 | BH1750 | ~12 000 |
 | LCD 16×2, LEDs, buzzer, resistencias, cables | ~30 000 |
 | **Subtotal sensor (sin gateway)** | **~125 000 a 135 000** |
-| Raspberry Pi 5 y accesorios (un gateway puede atender varios sensores) | `[COMPLETAR]` |
+| Raspberry Pi 5 y accesorios (un gateway puede atender varios sensores) | **~1 000 000 a 1 600 000** |
 
 Costos recurrentes: nube. El plan gratuito de Ubidots (STEM) es para uso educativo; una versión comercial requiere un plan pago o una plataforma propia (Mosquitto, base de datos y tablero propios). `[COMPLETAR con el precio del plan de Ubidots]`
 
