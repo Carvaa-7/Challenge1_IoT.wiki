@@ -28,10 +28,10 @@
 
 ## Challenge #3
 
-## Referencias
-
-Ver [[Referencias]].
-
 <!-- JC:concl:start -->
 **Juan Camilo.** La validación con agua real mostró que el sistema clasifica bien el riesgo (165 de 168 lecturas, 98,2 %) y que combinar el ultrasonido con la celda de carga compensa los errores de cada uno. Pero la celda de carga se desvía con la temperatura, así que para una versión de producción hay que compensarla o apoyarse más en el ultrasonido.
 <!-- JC:concl:end -->
+
+## Referencias
+
+Ver [[Referencias]].

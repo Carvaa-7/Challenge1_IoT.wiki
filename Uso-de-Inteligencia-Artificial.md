@@ -53,3 +53,5 @@ Se usaron asistentes de IA como apoyo para planificar, revisar y documentar el t
 
 **Cómo se verificó lo que sugirió la IA:** los scripts se corrieron en la Raspberry Pi y las cifras se calcularon sobre los archivos guardados. El prototipo se probó con agua real y lo que no se pudo confirmar se dejó marcado como limitación.
 <!-- JC:ia:end -->
+
+

@@ -30,3 +30,5 @@ El protocolo cubre los elementos mínimos exigidos (calibración, emulación ace
 <!-- JC:autoeval:start -->
 **Juan Camilo — hardware y validación.** Armé y calibré el prototipo (sensores, celda de carga, LCD, LEDs y buzzer) y fui quien lo validó con pruebas reales: agua medida con jeringa, una captura de 57 horas y la comparación contra el estado esperado. Lo que más aprendí fue que un sensor que parece bien calibrado puede desviarse: la celda de carga cambió con la temperatura (r = −0,80) y con el movimiento del prototipo, y eso me obligó a replantear qué medir con el peso y qué con el ultrasonido. Lo que más me costó fue el tiempo con el kit prestado y que algunas pruebas, como el consumo y la tabla del HC-SR04 contra regla, no alcanzaron a hacerse. Con más tiempo habría medido el consumo, compensado el peso por temperatura y hecho las pruebas de estados con más niveles. Las evidencias están en la página de resultados: la matriz de 165 de 168 lecturas correctas y las gráficas de la captura.
 <!-- JC:autoeval:end -->
+
+
