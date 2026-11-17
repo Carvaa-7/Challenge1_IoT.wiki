@@ -1,18 +1,38 @@
-# Variables Ambientales y Lógica de Fusión
+## Algoritmo de fusión
 
-## Variables medidas
+```
+riesgo_nivel = 100 - nivel_pct                     (ultrasonido)
+riesgo_peso  = 100 - (peso_g / 560) * 100          (celda de carga)
 
-| Variable | Sensor | Rol en el sistema |
+si |riesgo_nivel - riesgo_peso| > 20:
+    riesgo_base = max(riesgo_nivel, riesgo_peso)   (conservador: el peor caso)
+si no:
+    riesgo_base = (riesgo_nivel + riesgo_peso) / 2
+
+IEE = 0.4 * T_norm + 0.3 * (1 - HR_norm) + 0.3 * lux_norm   (estres ambiental)
+si IEE > 0.7 y riesgo_base >= 25:
+    riesgo_final = riesgo_base + 25
+si no:
+    riesgo_final = riesgo_base
+```
+
+Normalización: temperatura de 15 a 30 °C, humedad de 30 a 100 %, luz de 0 a 100 000 lux.
+
+Umbrales del estado: 25 (PREVENTIVO), 50 (ALTO), 75 (CRÍTICO).
+
+## Variables ambientales
+
+| Variable | Sensor | Uso |
 |---|---|---|
-| Nivel de agua (cm, %) | HC-SR04 | Variable principal de riesgo la más confiable en este montaje |
-| Peso del tanque (g) | HX711 + celda de carga | Variable redundante de riesgo, contrasta contra el nivel |
-| Temperatura (°C) | BME280 | Entrada del Índice de Estrés Evaporativo (IEE) y de Hargreaves-Samani |
-| Humedad relativa (%) | BME280 | Entrada del IEE |
-| Presión atmosférica (hPa) | BME280 | Informativa / contexto ambiental |
-| Luz / radiación (lx) | BH1750 | Entrada del IEE (proxy de radiación solar) |
+| Temperatura, humedad y presión | BME280 | Índice de estrés ambiental (IEE) y registro |
+| Luz (lux) | BH1750 | Índice de estrés ambiental y estimación de evaporación |
+| Nivel | HC-SR04 | Riesgo por nivel |
+| Peso | Celda de carga + HX711 | Riesgo por peso |
 
-Cabe aclarar que el BME280 y el BH1750 miden **condiciones del ambiente que rodea el tanque**, no del agua en sí.  Alimentan el modelo de estrés evaporativo, no una medición directa del volumen.
+## Por qué se fusionan dos medidas
 
-## Lógica de fusión (riesgo base)
+Las dos medidas fallan de maneras distintas. El ultrasonido puede variar por ecos o inclinación de la superficie; la celda de carga se desvía con la temperatura (ver *Resultados y Análisis*, sección 14.4). Con una discrepancia mayor a 20 puntos el sistema asume el peor caso. En las pruebas con agua real (sección 14.2), los errores de los dos sensores tuvieron signos opuestos y la fusión los compensó en parte.
 
-Se calcula un riesgo por nivel y un riesgo por peso, cada uno normalizado a 0-100% (100% = tanque vacío):
+## Calibración y referencia del peso
+
+Ver *Diseño de Hardware*, sección 4.5. Reiniciar el ESP32 vuelve a fijar la referencia del peso, por lo que debe hacerse con el tanque lleno y quieto.
