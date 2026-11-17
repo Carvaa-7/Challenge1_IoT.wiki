@@ -1,65 +1,61 @@
-# Diseño de Hardware
+## 4.1 Lista de componentes
 
-## Componentes
-
-| Componente | Función | Alimentación |
+| Componente | Función | Interfaz |
 |---|---|---|
-| ESP32 DevKit (30 pines) | Controlador principal | 5V (USB/VIN) |
-| BME280 | Temperatura, humedad, presión atmosférica | 3.3V |
-| BH1750 (GY-302) | Luz ambiente/solar | 3.3V |
-| HC-SR04 | Nivel de agua (distancia al espejo de agua) | 5V |
-| HX711 + celda de carga (parallel beam, 1kg) | Peso del tanque | 5V |
-| LCD 16x2 (paralelo, HD44780) | Visualización local | 5V |
-| 4x LED (verde/amarillo/naranja/rojo) | Semáforo de riesgo | 3.3V (vía GPIO + resistencia) |
-| Buzzer | Alarma sonora | 3.3V/5V según buzzer |
-| Módulo relé | Control de la bomba | 5V |
-| Bomba sumergible DC (mini, modelo SIG0833) | Recirculación de agua | Fuente externa según voltaje de la bomba |
+| ESP32 DevKit | Microcontrolador, WiFi, MQTT | — |
+| HC-SR04 | Nivel de agua por ultrasonido | TRIG / ECHO |
+| Celda de carga + HX711 | Peso del tanque | DOUT / SCK (24 bits) |
+| BME280 | Temperatura, humedad, presión | I2C, dirección 0x76 |
+| BH1750 | Luz (lux) | I2C |
+| LCD 16×2 en modo paralelo | Estado en sitio | 6 pines |
+| 4 LED (verde, amarillo, naranja, rojo) | Semáforo del estado | 4 pines + resistencias |
+| Buzzer | Alarma sonora | 1 pin |
+| Módulo relé + bomba | Recirculación de agua | 1 pin |
+| Raspberry Pi 5 | Gateway | WiFi |
 
-## Distribución de pines
+## 4.2 Tabla de pines (tomada del firmware)
 
-Los pines se organizaron **por zona física de la placa DevKit**, agrupando sensores/buzzer/bomba de un lado y LEDs/LCD del otro, para simplificar el cableado y evitar mezclar señales de control y de datos:
+| Función | GPIO | Observación |
+|---|---|---|
+| I2C SDA (BME280 y BH1750) | 25 | Bus compartido |
+| I2C SCL | 26 | |
+| HC-SR04 TRIG | 27 | |
+| HC-SR04 ECHO | 34 | Pin de solo entrada |
+| HX711 DOUT | 35 | Pin de solo entrada |
+| HX711 SCK | 14 | Antes en GPIO 2; se movió por un conflicto al subir el código |
+| Buzzer | 12 | |
+| Relé de la bomba | 13 | |
+| LCD RS / E | 15 / 2 | |
+| LCD D4 / D5 / D6 / D7 | 4 / 16 / 17 / 5 | |
+| LED verde (NORMAL) | 18 | |
+| LED amarillo (PREVENTIVO) | 19 | |
+| LED naranja (ALTO) | 21 | |
+| LED rojo (CRÍTICO) | 22 | |
 
-### Lado izquierdo — sensores, buzzer y bomba
+## 4.3 Esquemático
 
-| Señal | GPIO |
+![Diagrama de conexiones](esquema_conexiones.png)
+
+Diagrama de conexiones generado a partir de la tabla de pines del firmware. `[COMPLETAR: si el profesor pide un esquemático formal con resistencias y alimentación, redibujarlo en Fritzing o KiCad usando este diagrama como base.]`
+
+## 4.4 Fotos del prototipo
+
+`[COMPLETAR: arrastrar aquí las fotos del prototipo (frente, lado, conexiones, LCD y LEDs encendidos).]`
+
+## 4.5 Geometría y calibración
+
+- Tanque: 14 cm de diámetro, área de 153,9 cm².
+- Altura del sensor sobre la base: 10,54 cm. Límite operativo del nivel: 5,44 cm (80 %), para proteger la celda de carga.
+- Calibración del HX711: factor 634,3359 (con una masa de referencia de 100 g).
+- El firmware **no hace tara al arrancar**: asume que el tanque está lleno (561 g) en el arranque y fija ese valor como referencia. Por eso el tanque debe estar lleno y quieto al encender o reiniciar el ESP32.
+
+## 4.6 Consumo y autonomía
+
+`[COMPLETAR]` **No se alcanzó a medir el consumo** durante las sesiones de laboratorio. Se reporta como limitación y se da una estimación de diseño con valores de hoja de datos, marcada como estimación:
+
+| Elemento | Corriente típica (hoja de datos) |
 |---|---|
-| I2C SDA (BME280 + BH1750) | 25 |
-| I2C SCL (BME280 + BH1750) | 26 |
-| HC-SR04 TRIG | 27 |
-| HC-SR04 ECHO (vía divisor 1kΩ/2kΩ) | 34 (solo-entrada) |
-| HX711 DOUT | 35 (solo-entrada) |
-| HX711 SCK | 14 |
-| Buzzer | 12 |
-| Relé (bomba) — pin IN | 13 |
+| ESP32 con WiFi activo | `[VERIFICAR]` ~80 a 240 mA |
+| Sensores y LCD | `[VERIFICAR]` decenas de mA |
 
-### Lado derecho — LEDs y LCD
-
-| Señal | GPIO |
-|---|---|
-| LED Verde (Normal) | 18 |
-| LED Amarillo (Preventivo) | 19 |
-| LED Naranja (Alto) | 21 |
-| LED Rojo (Crítico) | 22 |
-| LCD RS | 15 |
-| LCD E | 2 |
-| LCD D4 | 4 |
-| LCD D5 | 16 |
-| LCD D6 | 17 |
-| LCD D7 | 5 |
-
-> **Nota de diseño:** el SCK del HX711 se ubicó deliberadamente en GPIO14 (y no en GPIO2, un pin de "strapping" del ESP32) tras identificar en pruebas que un periférico activo en GPIO2 durante el arranque interfiere con la subida de firmware por USB.
-
-## Esquemáticos por componente
-
-### BME280 / BH1750 (bus I2C compartido)
-- BME280: VCC→3.3V, GND→GND, SDA→GPIO25, SCL→GPIO26, CSB→3.3V (dirección 0x76), SDO→GND
-- BH1750: VCC→3.3V, GND→GND, SDA→GPIO25, SCL→GPIO26, ADDR→GND (dirección 0x23)
-
-### HC-SR04
-- VCC→5V, GND→GND, TRIG→GPIO27 (directo), ECHO→divisor 1kΩ/2kΩ→GPIO34
-
-### HX711 + celda de carga
-- VCC→5V, GND→GND, DOUT→GPIO35, SCK→GPIO14
-- Celda: Rojo→E+, Negro→E-, Blanco→A-, Verde→A+
-
-### Buzzer (driver con transistor 2N2222, alternativa evaluada)
+Si se alimenta por red eléctrica o USB, la autonomía no es una restricción del prototipo. Para una versión con batería, medir el consumo real con un medidor USB es trabajo pendiente.
