@@ -52,6 +52,11 @@ Se usaron asistentes de IA como apoyo para planificar, revisar y documentar el t
 | Claude | Plan de trabajo, scripts de medición (latencias, matriz de confusión, análisis de la captura), guion del video y borrador de la wiki | (https://claude.ai/share/08f27dfc-3d6d-4db3-a79f-c466cb25f166) |
 
 **Cómo se verificó lo que sugirió la IA:** los scripts se corrieron en la Raspberry Pi y las cifras se calcularon sobre los archivos guardados. El prototipo se probó con agua real y lo que no se pudo confirmar se dejó marcado como limitación.
-<!-- JC:ia:end -->
+<!-- JC:ia:end --> 
 
+### Sofy
+
+Usé Claude (Anthropic) como apoyo para configurar el gateway en la Raspberry Pi 5 (Mosquitto, SQLite, el servicio que reenvía a Ubidots), el tablero y las alertas en Ubidots, y la ruta de vuelta para silenciar la alarma desde la nube. También lo usé para depurar errores de conexión.
+
+*Cómo se verificó lo que sugirió la IA:* Cada paso se ejecutó en la Raspberry Pi real y se comprobó con los resultados: los datos aparecían en SQLite y en Ubidots, el correo llegó en menos de 1 minuto y el interruptor de silenciar detuvo el buzzer del ESP32. Los límites del plan (4 000 puntos al día y 100 correos al mes) se confirmaron en la documentación de Ubidots y no se tomaron de la respuesta de la IA.
 
