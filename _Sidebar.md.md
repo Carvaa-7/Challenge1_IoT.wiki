@@ -13,6 +13,7 @@
 - [[Autoevaluación del Protocolo]]
 - [[Mejoras respecto al Challenge 1]]
 - [[Uso de Inteligencia Artificial]]
+- [[Modelo de Negocio|Modelo-de-Negocio]]
 - [[Resultados y Análisis]]
 - [[Conclusiones, Retos y Trabajo Futuro]]
 - [[Roles del Equipo]]
