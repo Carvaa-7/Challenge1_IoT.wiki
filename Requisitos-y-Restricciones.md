@@ -63,7 +63,7 @@
 | Plataforma | Ubidots STEM: 10 variables por dispositivo, 4 000 puntos por día, 1 solicitud por segundo, 1 dashboard con 10 widgets, 1 mes de retención, 100 correos al mes | Se publican 8 variables cada 200 s por defecto (3 456 puntos al día) |
 | Hardware | Kit de la Raspberry Pi prestado por ventanas de tiempo | Todo el código y la configuración van al repositorio |
 | Mecánica | Celda de carga de baja capacidad; tanque de 560 mL | El peso máximo del tanque es 560 g |
-| Eléctrica | El ESP32 trabaja a 3,3 V; el LCD y el HC-SR04 usan 5 V | `[VERIFICAR cómo se adaptó el ECHO del HC-SR04 a 3,3 V]` |
+| Eléctrica | El ESP32 trabaja a 3,3 V y sus pines no toleran 5 V; el LCD usa 5 V | El HC-SR04 se alimenta con los 3,3 V del ESP32, así que su señal ECHO sale a 3,3 V y no hace falta divisor de voltaje. A 3,3 V el sensor es menos robusto (ver las 12 lecturas sin eco de la captura de 57 h) |
 | Pines | GPIO 34 y 35 son solo entrada; GPIO 2, 5, 12 y 15 son pines de arranque (strapping) | ECHO y DOUT en pines de solo entrada; el LCD y el buzzer usan pines de arranque y el equipo arranca bien |
 | Tiempo | Entrega el 16 de noviembre y sustentación el 19 | Se priorizó la cadena completa antes que los extras |
 | Seguridad | Mosquitto sin autenticación en el laboratorio | Solo en red local; ver la página de seguridad |
