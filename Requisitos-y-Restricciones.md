@@ -34,3 +34,36 @@
 - Actuador (bomba) controlable remotamente.
 - Autenticación en el acceso al tablero web.
 - Reconexión automática de WiFi (robustez ante caída de la WLAN).
+
+
+---
+
+## Requisitos y restricciones del Challenge #3
+
+### Requisitos funcionales
+
+| ID | Requisito | Cómo se verificó |
+|---|---|---|
+| RF1 | Medir nivel, peso, temperatura, humedad, presión y luz | Tablero local y base de datos |
+| RF2 | Clasificar el riesgo en 4 estados | Matriz de estados con agua real |
+| RF3 | Alarma local: 4 LEDs, LCD y buzzer | Pruebas con agua real y video |
+| RF4 | Enviar telemetría por MQTT cada 2 s | Gateway y base de datos |
+| RF5 | Guardar histórico en SQLite | Tabla `lecturas` |
+| RF6 | Detectar anomalías y tendencia | Matriz de confusión de la IA |
+| RF7 | Tablero global con acceso restringido | Ubidots |
+| RF8 | Correo a las autoridades en riesgo alto | Prueba real, menos de 1 min |
+| RF9 | Silenciar el buzzer desde la nube | Prueba real con el buzzer |
+| RF10 | Tablero local sin depender de internet | El ESP32 sirve el tablero |
+
+### Restricciones
+
+| Tipo | Restricción | Consecuencia en el diseño |
+|---|---|---|
+| Conectividad | El ESP32 solo usa WiFi de 2,4 GHz | Se usó el hotspot de un celular en 2,4 GHz en el laboratorio |
+| Plataforma | Ubidots STEM: 10 variables por dispositivo, 4 000 puntos por día, 1 solicitud por segundo, 1 dashboard con 10 widgets, 1 mes de retención, 100 correos al mes | Se publican 8 variables cada 200 s por defecto (3 456 puntos al día) |
+| Hardware | Kit de la Raspberry Pi prestado por ventanas de tiempo | Todo el código y la configuración van al repositorio |
+| Mecánica | Celda de carga de baja capacidad; tanque de 560 mL | El peso máximo del tanque es 560 g |
+| Eléctrica | El ESP32 trabaja a 3,3 V; el LCD y el HC-SR04 usan 5 V | `[VERIFICAR cómo se adaptó el ECHO del HC-SR04 a 3,3 V]` |
+| Pines | GPIO 34 y 35 son solo entrada; GPIO 2, 5, 12 y 15 son pines de arranque (strapping) | ECHO y DOUT en pines de solo entrada; el LCD y el buzzer usan pines de arranque y el equipo arranca bien |
+| Tiempo | Entrega el 16 de noviembre y sustentación el 19 | Se priorizó la cadena completa antes que los extras |
+| Seguridad | Mosquitto sin autenticación en el laboratorio | Solo en red local; ver la página de seguridad |
